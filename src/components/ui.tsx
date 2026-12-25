@@ -1,0 +1,4 @@
+import type {ReactNode,AnchorHTMLAttributes} from 'react';
+export const Section=({id,title,children}:{id:string;title:string;children:ReactNode})=><section id={id} aria-labelledby={id+'-h'} className="border-b border-rule px-5 py-14 md:px-10"><h2 id={id+'-h'} className="mb-8 text-3xl font-bold tracking-tight md:text-5xl">{title}</h2>{children}</section>;
+export const Button=({primary,...p}:AnchorHTMLAttributes<HTMLAnchorElement>&{primary?:boolean})=><a {...p} className={`border px-5 py-3 font-mono text-xs transition-colors ${primary?'border-signal bg-signal text-paper':'border-ink hover:bg-ink hover:text-paper'}`}/>;
+export const Tags=({items}:{items:string[]})=><ul className="flex flex-wrap gap-2 font-mono text-xs">{items.map(t=><li key={t} className="border border-rule px-2 py-1">{t}</li>)}</ul>;
